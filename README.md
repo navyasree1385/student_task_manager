@@ -436,22 +436,41 @@ Existing student and task records were preserved during authentication implement
 
 ## Code0 AI-Assisted Development
 
-Code0 was used as an AI development assistant during the project.
+Code0 VS Code Extension was used during the development of the Student Task Manager to understand the existing application, improve backend architecture, implement validation, add authentication and authorization, and support testing.
 
-### 1. Project Architecture Analysis
-Used Code0 to understand the existing frontend, backend, MongoDB models and application workflow.
+The following activities document how Code0 assisted in development and what was independently verified.
 
-### 2. REST API Review
-Used Code0 to review API endpoints, request handling and response structures.
+### Activity 1: Application Understanding and Architecture Analysis
 
-### 3. Backend Modularization
-Used Code0 to restructure the backend into separate configuration, routes, controllers and middleware files.
+- **How Code0 helped:** Used Code0 to analyse the existing MERN project and understand its frontend structure, backend architecture, MongoDB models, API routes, and student/task workflows.
+- **Independent verification:** Reviewed the existing project files, followed the frontend-to-backend API flow, and checked how data was stored and retrieved from MongoDB.
+- **Final outcome:** Gained a clear understanding of the application's architecture and identified areas for improvement.
 
-### 4. Validation and Error Handling
-Used Code0 to implement centralized Joi validation and error-handling middleware.
+### Activity 2: Backend Modularization
 
-### 5. Authentication and Authorization
-Used Code0 to implement JWT authentication, bcrypt password hashing, Admin and Student roles, protected APIs, student account creation and frontend login/logout functionality.
+- **How Code0 helped:** Used Code0 to reorganize the Express backend by separating database configuration, routes, controllers, and error-handling middleware into dedicated files.
+- **Independent verification:** Reviewed the newly created files, checked route connections, and started the backend to verify that MongoDB connected and the server ran successfully.
+- **Final outcome:** Improved code organization and maintainability while preserving the existing API functionality.
+
+### Activity 3: Input Validation and Error Handling
+
+- **How Code0 helped:** Used Code0 to implement centralized request validation using Joi and consistent API error responses for invalid input, missing resources, duplicate records, and unauthorized requests.
+- **Independent verification:** Tested application forms and API workflows with valid and invalid inputs and checked that appropriate responses were returned.
+- **Final outcome:** Improved input validation, error handling, and API reliability.
+
+### Activity 4: Authentication and Role-Based Authorization
+
+- **How Code0 helped:** Used Code0 to implement JWT-based authentication, password hashing with bcryptjs, protected API routes, and role-based access for Admin and Student accounts.
+- **Independent verification:** Created an admin account, logged in using both Admin and Student accounts, and checked that each role could access only its permitted features. Also verified logout and login workflows.
+- **Final outcome:** Added secure login and role-based access control. Admins can manage students and tasks, while students have access to their permitted tasks and profile information.
+
+### Activity 5: Testing and Debugging
+
+- **How Code0 helped:** Used Code0 to assist with backend integration tests, identify potential issues, and verify the frontend and backend implementation.
+- **Independent verification:** Reviewed the test results and manually tested the application, including login, student creation, student account creation, task creation, task completion, and role-based access.
+- **Final outcome:** The application workflows were successfully tested, and the project was functioning as expected.
+
+**Overall Contribution:** Code0 supported application analysis, implementation, refactoring, and testing. Its suggestions and changes were reviewed, and important application workflows were manually verified before considering the project complete.
 
 **Independent verification:** The backend startup, admin account creation, admin login, student account creation, student login and role-based application workflows were tested during development.
 
