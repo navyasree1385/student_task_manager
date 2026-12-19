@@ -181,7 +181,7 @@ student_task_manager/
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-github-repository-url>
+git clone <https://github.com/navyasree1385/student_task_manager>
 cd student_task_manager
 ```
 
@@ -208,7 +208,6 @@ CLIENT_ORIGIN=http://localhost:5173
 
 Replace the MongoDB placeholder with your own MongoDB Atlas connection string.
 
-**Important:** Never upload `.env` or database credentials, JWT secrets or passwords to GitHub.
 
 ### 4. Create the Initial Admin Account
 
@@ -271,6 +270,13 @@ http://localhost:5173
 
 The application is now ready to use.
 
+<img width="1342" height="750" alt="image" src="https://github.com/user-attachments/assets/c280d622-e7a8-4f29-9883-ec90d1c23fb1" />
+
+<img width="1422" height="890" alt="image" src="https://github.com/user-attachments/assets/e807b0f2-b729-4c75-8166-134e83eb780a" />
+
+<img width="1317" height="873" alt="image" src="https://github.com/user-attachments/assets/c279bca7-a9bb-433a-90ed-1fffc01ec90a" />
+
+
 ## REST API Endpoints
 
 The backend exposes REST APIs for authentication, student management and task management.
@@ -289,6 +295,10 @@ The backend exposes REST APIs for authentication, student management and task ma
 | POST | `/api/students` | Add a student |
 | DELETE | `/api/students/:id` | Delete a student |
 
+<img width="1213" height="855" alt="image" src="https://github.com/user-attachments/assets/06b5a0c4-6e9d-4124-9f9e-a236459e1554" />
+<img width="1085" height="740" alt="image" src="https://github.com/user-attachments/assets/323ad809-55a6-4a92-84cb-2119616fe207" />
+
+
 ### Task Management
 
 | Method | Endpoint | Description |
@@ -297,6 +307,10 @@ The backend exposes REST APIs for authentication, student management and task ma
 | POST | `/api/tasks` | Create a task |
 | PUT | `/api/tasks/:id` | Update task completion |
 | DELETE | `/api/tasks/:id` | Delete a task |
+
+<img width="1130" height="897" alt="image" src="https://github.com/user-attachments/assets/028c378b-c282-4712-9bcd-79535dab8b19" />
+<img width="1315" height="697" alt="image" src="https://github.com/user-attachments/assets/5ca8ebb2-68dd-41e8-acbe-78d8e26e14c0" />
+
 
 ### Health Check
 
