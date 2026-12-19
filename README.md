@@ -1,102 +1,167 @@
 # Student Task Manager
 
-A full-stack web application built using the **MERN stack (MongoDB,
-Express.js, React.js, and Node.js)** to help manage students and their
-academic tasks in one place.
+A full-stack web application built using the **MERN stack (MongoDB, Express.js, React.js and Node.js)** to manage students and their academic tasks.
 
-The application provides a simple dashboard where users can add
-students, create and assign tasks, track task completion, and manage
-academic work through an easy-to-use interface.
+The application provides a role-based system where administrators can manage student records and academic tasks, while students can log in to access their own information and tasks.
 
 ## Features
 
-### Dashboard
+### 1. Dashboard
+- View total students and tasks.
+- Track pending and completed tasks.
+- View tasks organised by status.
+- Access features based on the logged-in user's role.
 
--   View the total number of students and tasks.
--   Track pending and completed tasks.
--   View tasks organised by their status.
+### 2. Student Management
+- Add and manage student records.
+- Store student ID, name, email, department and academic year.
+- Search students by name, ID or email.
+- Delete student records.
+- Automatically unassign tasks when a student is deleted.
+- Create student login accounts through the administrator.
 
-### Student Management
+### 3. Task Management
+- Create tasks with titles and descriptions.
+- Assign tasks to registered students.
+- Set priorities: Low, Medium and High.
+- Add due dates.
+- Mark tasks as completed or move them back to To Do.
+- Delete tasks.
+- Search tasks by title or student name.
+- Filter tasks by priority.
 
--   Add new students with their details.
--   View the list of registered students.
--   Search students by name, student ID, or email.
--   Delete student records.
--   Automatically unassign a student's tasks when that student is
-    deleted.
+### 4. Authentication and Authorization
+- Secure login for administrators and students.
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Role-based access control.
+- Admin-only access to student and task management operations.
+- Students can access their own information and tasks.
+- Students can update their own task completion status.
+- Student accounts are created by administrators. Public registration is not available.
 
-### Task Management
-
--   Create tasks with a title and description.
--   Assign tasks to registered students.
--   Set task priorities: Low, Medium, or High.
--   Add due dates.
--   Mark tasks as completed or move them back to To Do.
--   Delete tasks.
--   Search tasks by title or student name.
--   Filter tasks by priority.
-
-### User Interface
-
--   Clean dashboard layout.
--   Simple navigation between Dashboard, Students, and Tasks.
--   Clear task status and priority indicators.
--   User-friendly forms and error messages.
+### 5. Validation and Error Handling
+- Centralized request validation using Joi.
+- Validation of request bodies and route parameters.
+- Duplicate student record handling.
+- Invalid ID and missing record handling.
+- Centralized error-handling middleware.
+- Standard JSON error responses.
+- Restricted CORS configuration.
 
 ## Technologies Used
 
-  Technology       Purpose
-  ---------------- --------------------------------------------
-  React.js         Frontend user interface
-  Vite             Frontend development server and build tool
-  Node.js          Backend runtime environment
-  Express.js       REST API development
-  MongoDB Atlas    Cloud database
-  Mongoose         MongoDB object modelling
-  JavaScript       Application development
-  CSS              Styling and layout
-  Git and GitHub   Version control
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend user interface |
+| Vite | Frontend development and build tool |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB Atlas | Cloud database |
+| Mongoose | MongoDB object modelling |
+| JWT | Authentication |
+| bcryptjs | Password hashing |
+| Joi | Request validation |
+| CSS | User interface styling |
+| Git and GitHub | Version control |
+| Code0 | AI-assisted development |
 
 ## Project Architecture
 
-The application follows a three-tier architecture:
+The application follows a three-tier architecture.
 
-1.  **Frontend:** React handles the user interface and sends requests to
-    the backend using the Fetch API.
-2.  **Backend:** Node.js and Express.js process API requests, perform
-    validation, and manage application logic.
-3.  **Database:** MongoDB stores student and task information using
-    Mongoose models.
+1. **Frontend:** React manages the user interface, authentication state and API communication.
+2. **Backend:** Node.js and Express handle API requests, authentication, authorization, validation and business logic.
+3. **Database:** MongoDB stores student, task and user account information through Mongoose models.
+
+### Application Flow
+
+```text
+             React Frontend
+                   |
+          Login / Dashboard
+                   |
+             API Requests
+                   |
+          Express.js Backend
+                   |
+       Authentication Middleware
+                   |
+       Role Authorization Middleware
+                   |
+        Validation Middleware (Joi)
+                   |
+          Controllers and Routes
+                   |
+             Mongoose Models
+                   |
+             MongoDB Atlas
+```
 
 ## Project Structure
 
-``` text
+```text
 student_task_manager/
+│
 ├── frontend/
 │   ├── public/
 │   ├── src/
+│   │   ├── auth/
+│   │   │   ├── AuthContext.jsx
+│   │   │   ├── context.js
+│   │   │   └── useAuth.js
+│   │   │
+│   │   ├── components/
+│   │   │   └── Login.jsx
+│   │   │
+│   │   ├── services/
+│   │   │   └── api.js
+│   │   │
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   └── main.jsx
-│   ├── package.json
-│   └── index.html
+│   │
+│   └── package.json
 │
 ├── backend/
 │   ├── config/
-│   │   └── db.js
+│   │   ├── db.js
+│   │   └── corsOptions.js
+│   │
 │   ├── controllers/
+│   │   ├── authController.js
 │   │   ├── studentController.js
 │   │   └── taskController.js
+│   │
 │   ├── middleware/
+│   │   ├── authenticateToken.js
+│   │   ├── authorizeRoles.js
 │   │   ├── errorHandler.js
-│   │   └── validateObjectId.js
+│   │   ├── restrictStudentTaskUpdate.js
+│   │   ├── validateRequest.js
+│   │   └── validateTaskStudent.js
+│   │
 │   ├── models/
 │   │   ├── Student.js
-│   │   └── Task.js
+│   │   ├── Task.js
+│   │   └── User.js
+│   │
 │   ├── routes/
+│   │   ├── authRoutes.js
 │   │   ├── studentRoutes.js
 │   │   └── taskRoutes.js
+│   │
+│   ├── scripts/
+│   │   └── createAdmin.js
+│   │
+│   ├── tests/
+│   │   └── api.test.js
+│   │
+│   ├── validation/
+│   │   └── schemas.js
+│   │
 │   ├── .env
+│   ├── .env.example
 │   ├── .gitignore
 │   ├── package.json
 │   └── server.js
@@ -108,209 +173,294 @@ student_task_manager/
 
 ### Prerequisites
 
-Install the following:
-
--   [Node.js](https://nodejs.org/)
--   [MongoDB
-    Atlas](https://www.mongodb.com/products/platform/atlas-database)
--   [Visual Studio Code](https://code.visualstudio.com/)
--   Git (optional)
+- Node.js and npm
+- MongoDB Atlas account
+- Visual Studio Code
+- Git
 
 ### 1. Clone the Repository
 
-``` bash
+```bash
 git clone <your-github-repository-url>
 cd student_task_manager
 ```
 
-Replace `<your-github-repository-url>` with your repository URL.
+### 2. Install Backend Dependencies
 
-### 2. Configure the Backend
-
-Open a terminal in the project folder and run:
-
-``` bash
+```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the `backend` folder:
+### 3. Configure Environment Variables
 
-``` env
+Create a `.env` file inside the `backend` folder.
+
+Add the following configuration:
+
+```env
 MONGO_URI=your_mongodb_connection_string
 PORT=5000
+JWT_SECRET=your_secure_secret_at_least_32_characters
+JWT_EXPIRES_IN=1h
+CLIENT_ORIGIN=http://localhost:5173
 ```
 
-Replace the placeholder with your MongoDB Atlas connection string. Do
-not upload your `.env` file or database credentials to GitHub.
+Replace the MongoDB placeholder with your own MongoDB Atlas connection string.
 
-### 3. Start the Backend Server
+**Important:** Never upload `.env` or database credentials, JWT secrets or passwords to GitHub.
 
-From the `backend` directory, run:
+### 4. Create the Initial Admin Account
 
-``` bash
+Admin accounts are provisioned through a setup script.
+
+Temporarily add the following variables to `backend/.env`:
+
+```env
+ADMIN_NAME=Admin
+ADMIN_EMAIL=your_email@example.com
+ADMIN_PASSWORD=your_strong_password
+```
+
+Run:
+
+```bash
+npm run create-admin
+```
+
+The script connects to MongoDB and creates the initial administrator account. Passwords are hashed before storage.
+
+After successful creation, remove the three temporary `ADMIN_*` variables from `.env`.
+
+### 5. Start the Backend
+
+From the backend directory:
+
+```bash
+npm run dev
+```
+
+Alternatively:
+
+```bash
 npm start
 ```
 
 Expected output:
 
-``` text
+```text
 MongoDB connected successfully!
 Server running on http://localhost:5000
 ```
 
-### 4. Install and Start the Frontend
+### 6. Install and Start the Frontend
 
-Open a **second terminal** and run:
+Open a second terminal:
 
-``` bash
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Open the local URL shown in the terminal, usually:
+Open:
 
-``` text
+```text
 http://localhost:5173
 ```
 
-The application should now be available in your browser.
+The application is now ready to use.
 
 ## REST API Endpoints
 
-### Student APIs
+The backend exposes REST APIs for authentication, student management and task management.
 
-  Method   Endpoint              Description
-  -------- --------------------- -----------------------
-  GET      `/api/students`       Retrieve all students
-  POST     `/api/students`       Add a new student
-  DELETE   `/api/students/:id`   Delete a student
+### Authentication
 
-### Task APIs
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/login` | Authenticate a user and obtain a JWT |
 
-  Method   Endpoint           Description
-  -------- ------------------ -------------------------------
-  GET      `/api/tasks`       Retrieve all tasks
-  POST     `/api/tasks`       Create a new task
-  PUT      `/api/tasks/:id`   Update task completion status
-  DELETE   `/api/tasks/:id`   Delete a task
+### Student Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/students` | Retrieve student records |
+| POST | `/api/students` | Add a student |
+| DELETE | `/api/students/:id` | Delete a student |
+
+### Task Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/tasks` | Retrieve tasks |
+| POST | `/api/tasks` | Create a task |
+| PUT | `/api/tasks/:id` | Update task completion |
+| DELETE | `/api/tasks/:id` | Delete a task |
 
 ### Health Check
 
-  Method   Endpoint   Description
-  -------- ---------- ---------------------------------------------
-  GET      `/`        Check whether the backend server is running
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Check backend server availability |
+
+Protected endpoints require authentication. Access is restricted according to the user's role.
 
 ## Database Models
 
-### Student Model
+### 1. Student Model
 
-Stores: - Student ID - Name - Email - Department - Year
+Stores student information:
+
+- Student ID
+- Name
+- Email
+- Department
+- Academic year
 
 Student ID and email are unique fields.
 
-### Task Model
+### 2. Task Model
 
-Stores: - Task title - Description - Priority - Due date - Completion
-status - Assigned student reference
+Stores academic task information:
 
-A task can be associated with a student through a MongoDB ObjectId
-reference.
+- Task title
+- Description
+- Priority
+- Due date
+- Completion status
+- Assigned student reference
 
-## Validation and Error Handling
+Tasks are associated with students using MongoDB ObjectId references.
 
-The backend includes: - Required-field validation. - Unique student ID
-and email constraints. - Task priority validation. - MongoDB ObjectId
-validation for ID-based routes. - Handling of duplicate student
-records. - Handling of invalid IDs and missing records. - Centralised
-backend error-handling middleware.
+### 3. User Model
 
-The frontend displays error messages when requests fail.
+Stores authentication information:
+
+- Name
+- Email
+- Hashed password
+- Role
+- Student reference, where applicable
+
+The two supported roles are:
+
+- `admin`
+- `student`
+
+Student accounts are linked to existing student records.
+
+## Authentication and Security
+
+The application uses JWT-based authentication.
+
+1. A user enters their email and password.
+2. The backend verifies the credentials.
+3. bcryptjs checks the submitted password against the stored password hash.
+4. A JWT is issued after successful authentication.
+5. The frontend uses the token for protected API requests.
+6. Authentication and role middleware verify access before protected operations.
+
+Additional security measures include:
+
+- Password hashing.
+- Role-based authorization.
+- Request validation.
+- Centralized error handling.
+- Restricted CORS origins.
+- Environment-based configuration.
+
+Login tokens are stored in memory. Users must log in again after a full page reload.
+
+## Role-Based Access
+
+| Feature | Admin | Student |
+|---|---|---|
+| Login | Yes | Yes |
+| Manage student records | Yes | No |
+| Create student accounts | Yes | No |
+| Manage tasks | Yes | No |
+| View own tasks | Yes, through management | Yes |
+| Update own task completion | Yes | Yes |
+| Access other students' data | Admin management access | No |
 
 ## Testing
 
-The following workflows were manually tested during development:
+The application was tested using both automated tests and manual workflows.
 
-  -----------------------------------------------------------------------
-  Test Case                           Expected Result
-  ----------------------------------- -----------------------------------
-  Add a student                       Student is saved successfully
+### Automated Testing
 
-  Add a task                          Task is created successfully
+The backend includes API integration tests using:
 
-  Assign a task                       Task is linked to the selected
-                                      student
+- Node.js test runner
+- Supertest
+- MongoDB Memory Server
 
-  Refresh the application             Existing data is retained
+The implementation reported by Code0 passed **11 out of 11 backend tests** using an isolated in-memory MongoDB database.
 
-  Complete a task                     Task moves to Completed
+Frontend ESLint checks and production build were also reported successful.
 
-  Undo completion                     Task returns to To Do
+### Manual Testing
 
-  Search students                     Matching students are displayed
+The following workflows were verified during development:
 
-  Search tasks                        Matching tasks are displayed
+| Test Case | Result |
+|---|---|
+| Admin login | Passed |
+| Student login | Passed |
+| Dashboard access | Passed |
+| Add student | Passed |
+| Create student login account | Passed |
+| Add and assign task | Passed |
+| Complete a task | Passed |
+| Student-specific access | Passed |
+| Role-based access restrictions | Passed |
+| Logout and login again | Passed |
+| Student and task management | Passed |
 
-  Filter by priority                  Matching priority tasks are
-                                      displayed
-
-  Add duplicate student details       Duplicate record is rejected
-
-  Delete a task                       Task is removed
-
-  Delete a student                    Student is removed and related
-                                      tasks become unassigned
-
-  Submit an invalid ID                An appropriate error response is
-                                      returned
-  -----------------------------------------------------------------------
+Existing student and task records were preserved during authentication implementation.
 
 ## Code0 AI-Assisted Development
 
 Code0 was used as an AI development assistant during the project.
 
-1.  **Project Architecture Analysis:** Used Code0 to understand the
-    frontend, backend, database structure, and application workflow. The
-    project structure and existing code were reviewed.
-2.  **REST API Review:** Used Code0 to review the student and task API
-    endpoints and their request-response flow.
-3.  **MongoDB Integration Review:** Used Code0 to analyse Mongoose
-    models, database connectivity, and relationships between students
-    and tasks.
-4.  **Validation and Error-Handling Review:** Used Code0 to identify
-    possible validation gaps and error-handling improvements.
-5.  **Backend Modularization:** Used Code0 to restructure the backend
-    into separate configuration, controller, route, and middleware
-    files. The backend startup and resulting project structure were
-    independently checked.
+### 1. Project Architecture Analysis
+Used Code0 to understand the existing frontend, backend, MongoDB models and application workflow.
 
-Code0 supported code analysis, identifying improvements, and backend
-restructuring. Application workflows were also manually checked during
-development.
+### 2. REST API Review
+Used Code0 to review API endpoints, request handling and response structures.
+
+### 3. Backend Modularization
+Used Code0 to restructure the backend into separate configuration, routes, controllers and middleware files.
+
+### 4. Validation and Error Handling
+Used Code0 to implement centralized Joi validation and error-handling middleware.
+
+### 5. Authentication and Authorization
+Used Code0 to implement JWT authentication, bcrypt password hashing, Admin and Student roles, protected APIs, student account creation and frontend login/logout functionality.
+
+**Independent verification:** The backend startup, admin account creation, admin login, student account creation, student login and role-based application workflows were tested during development.
 
 ## Current Limitations
 
--   User authentication and role-based access are not implemented.
--   Tasks currently support two statuses: To Do and Completed.
--   Full task editing and student editing are not available.
--   Task pagination and server-side search are not implemented.
--   Automated tests have not yet been added.
--   The frontend API URL is configured for local development.
+- The application currently supports two task statuses: To Do and Completed.
+- Login tokens are stored in memory, so users need to log in again after refreshing the application.
+- Public student registration is not supported. Student accounts are created by administrators.
+- Advanced task workflow and additional task statuses are not currently included.
 
 ## Future Enhancements
 
--   Add user authentication and authorization.
--   Introduce task editing and reassignment.
--   Add more task status options.
--   Implement pagination and server-side filtering.
--   Add automated API and frontend tests.
--   Improve deployment support.
+- Persistent authentication sessions.
+- Task editing and reassignment.
+- Additional task statuses.
+- Pagination and server-side filtering.
+- Improved deployment configuration.
+- Additional automated frontend tests.
 
 ## Conclusion
 
-The Student Task Manager demonstrates the development of a full-stack
-web application using the MERN stack. It combines React-based frontend
-development, Express REST APIs, and MongoDB database management to
-provide a practical solution for organising students and tracking
-academic tasks.
+The Student Task Manager demonstrates the development of a full-stack web application using the MERN stack.
+
+It combines React-based frontend development, Express REST APIs, MongoDB database management, JWT authentication, role-based authorization and centralized validation.
+
+The application provides a practical platform for managing student records and tracking academic tasks through separate administrator and student accounts.
